@@ -14,6 +14,7 @@ let user = {
 
 console.log(user);
 
+
 let username = user.username;
 let numOfQuestions = user.questionNum;
 let score = user.score;
@@ -363,6 +364,7 @@ const computingQuestions = [
 let finalQuestionArray = [];
 finalQuestionArray = finalArray();
 console.log(finalQuestionArray);
+console.table([physicsQuestions,chemistryQuestions,computingQuestions,biologyQuestions])
 
 function showNextQuestion() {
   // If we've shown all questions, end the quiz
