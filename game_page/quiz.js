@@ -5,9 +5,9 @@ const quizContainer = document.querySelector(".quizbox");
 let user = {
   username: localStorage.getItem("username"),
   questionNum: parseInt(localStorage.getItem("questionNum")),
-  bio: localStorage.getItem("bio"),
-  chem: localStorage.getItem("chem"),
-  phy: localStorage.getItem("phy"),
+  biology: localStorage.getItem("bio"),
+  chemistry: localStorage.getItem("chem"),
+  physics: localStorage.getItem("phy"),
   compSci: localStorage.getItem("compSci"),
   score: 0,
 };
@@ -20,11 +20,11 @@ let questionsAnswered = 0;
 let usedQuestionIndices = [];
 
 function finalArray() {
-  if (user.bio == "true") {
+  if (user.biology == "true") {
     finalQuestionArray = finalQuestionArray.concat(biologyQuestions);
   }
 
-  if (user.chem == "true") {
+  if (user.chemistry == "true") {
     finalQuestionArray = finalQuestionArray.concat(chemistryQuestions);
   }
 
@@ -32,7 +32,7 @@ function finalArray() {
     finalQuestionArray = finalQuestionArray.concat(computingQuestions);
   }
 
-  if (user.phy == "true") {
+  if (user.physics == "true") {
     finalQuestionArray = finalQuestionArray.concat(physicsQuestions);
   }
 

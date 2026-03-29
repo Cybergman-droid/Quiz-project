@@ -1,27 +1,48 @@
-let username = document.getElementById("username").value;
-let questionNum = document.getElementById("questionNum").value;
-let physics = document.getElementById("phy").checked;
-let biology = document.getElementById("bio").checked;
-let chemistry = document.getElementById("chem").checked;
-let compsci = document.getElementById("compSci").checked;
-function getData() {
+let User = {
+  username: "",
+  questionNum: 0,
+  biology: false,
+  chemistry: false,
+  physics: false,
+  compsci: false,
+  score: 0,
+};
+function getData(user) {
   localStorage.clear();
-  localStorage.setItem("username", username);
-  localStorage.setItem("questionNum", questionNum);
-  localStorage.setItem("phy", physics);
-  localStorage.setItem("bio", biology);
-  localStorage.setItem("chem", chemistry);
-  localStorage.setItem("compSci", compsci);
+  localStorage.setItem("username", user.username);
+  localStorage.setItem("questionNum", user.questionNum);
+  localStorage.setItem("phy", user.physics);
+  localStorage.setItem("bio", user.biology);
+  localStorage.setItem("chem", user.chemistry);
+  localStorage.setItem("compSci", user.compsci);
 }
 
-function checkOptions() {
-  if (physics || biology || chemistry || compsci) {
+function checkOptions(user) {
+  user.username = document.getElementById("username").value;
+  user.questionNum = document.getElementById("questionNum").value;
+  user.physics = document.getElementById("phy").checked;
+  user.biology = document.getElementById("bio").checked;
+  user.chemistry = document.getElementById("chem").checked;
+  user.compsci = document.getElementById("compSci").checked;
+  console.log(user.biology);
+  if (user.physics || user.biology || user.chemistry || user.compsci) {
     console.log("sometihng has been sewlected");
-  } else {
-    alert("please select a subject");
+    return { true: true, user: user };
   }
+  return false;
 }
 
 let submitBtn = document.getElementById("submit");
 
-submitBtn.addEventListener("click", checkOptions);
+submitBtn.addEventListener("click", (event) => {
+  event.preventDefault();
+  let result = checkOptions(User);
+  console.log(result.true);
+  if (!result.true) {
+    alert("please select a subject");
+    return;
+  }
+  console.log("go to next page");
+  getData(result.user);
+  window.location.href = "/game_page/quiz.html";
+});

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
     <div id="userInformationBox">
       <h1>Welcome to the Quiz</h1>
 
-      <form action="./game_page/quiz.html">
+      <form>
         <div class="form-group">
           <label for="username">Your Name</label>
           <input
@@ -51,11 +51,10 @@
             <input type="checkbox" name="compSci" id="compSci" />
           </div>
         </div>
-        <a href="/game_page/quiz.html"
-          ><button type="submit" id="submit">
-            <span>Start Quiz</span>
-          </button></a
-        >
+
+        <button type="submit" id="submit">
+          <span>Start Quiz</span>
+        </button>
       </form>
     </div>
     <script src="index.js"></script>
