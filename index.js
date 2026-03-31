@@ -5,7 +5,6 @@ let User = {
   chemistry: false,
   physics: false,
   compsci: false,
-  score: 0,
 };
 function getData(user) {
   localStorage.clear();
